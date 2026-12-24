@@ -1,0 +1,63 @@
+@use 'variables' as *;
+
+// Header
+
+.header {
+  height: 55px;
+  margin: 0 auto;
+  width: 100%;
+  background: $color-primary;
+
+  display: flex;
+  align-items: center;
+
+  .logo {
+    color: $color-white;
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+// Main
+
+.main {
+  padding: 55px 0 75px;
+}
+
+
+// Footer
+
+.footer {
+  min-height: 160px;
+  background: $color-primary;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: $color-white;
+  font-size: $font-size-small;
+}
+
+
+// Responsive
+
+@media (max-width: $breakpoint-mobile) {
+  .container,
+  .header {
+    width: $container-width-mobile;
+  }
+
+  .header {
+    padding: 0 5%;
+    margin-top: $spacing-md;
+  }
+
+  .main {
+    padding-top: 35px;
+  }
+
+  .footer {
+    min-height: 120px;
+  }
+}

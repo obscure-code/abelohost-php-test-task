@@ -1,0 +1,79 @@
+@use 'variables' as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: $spacing-2xl;
+
+  a,
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-medium;
+    line-height: 1.2;
+  }
+
+  a {
+    color: $color-primary;
+    transition:
+            background-color $transition-base,
+            border-color $transition-base;
+
+    &:hover {
+      background: $color-background-hover;
+      border-color: $color-primary;
+    }
+  }
+
+  .active {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-white;
+    font-weight: 700;
+  }
+
+  .disabled {
+    color: $color-disabled;
+    border-color: $color-border-light;
+    cursor: default;
+  }
+
+  .pagination-dots {
+    min-width: 20px;
+    padding: 0;
+    border: none;
+    color: $color-text-light;
+  }
+}
+
+
+// Responsive
+
+@media (max-width: $breakpoint-mobile) {
+  .pagination {
+    gap: 5px;
+    margin-top: $spacing-xl;
+
+    a,
+    span {
+      min-width: 30px;
+      min-height: 30px;
+      padding: 6px 9px;
+      font-size: $font-size-small;
+    }
+
+    .pagination-dots {
+      min-width: 15px;
+      padding: 0;
+    }
+  }
+}

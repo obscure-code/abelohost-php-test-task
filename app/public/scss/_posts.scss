@@ -1,0 +1,135 @@
+@use 'variables' as *;
+
+
+// Category sections
+
+.category {
+  margin-bottom: 90px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+
+  h2 {
+    font-size: $font-size-base;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: $color-text-dark;
+  }
+}
+
+.view-all {
+  font-size: $font-size-small;
+  color: $color-primary;
+  text-decoration: underline;
+}
+
+
+// Posts grid
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $spacing-lg;
+}
+
+
+// Post card
+
+.post {
+  min-width: 0;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+  overflow: hidden;
+  border-radius: $border-radius-md;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-image;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+
+// Post content
+
+.post-content {
+  padding: 12px $spacing-sm 0;
+
+  h3 {
+    font-size: $font-size-base;
+    font-weight: 400;
+    margin-bottom: 12px;
+
+    a:hover {
+      color: $color-primary;
+    }
+  }
+
+  time {
+    display: block;
+    font-size: $font-size-tiny;
+    color: $color-text-light;
+    margin-bottom: $spacing-md;
+  }
+
+  p {
+    font-size: $font-size-small;
+    line-height: 1.6;
+    color: $color-text-muted;
+    margin-bottom: 12px;
+  }
+}
+
+.read-more {
+  display: inline-block;
+  font-size: $font-size-small;
+  color: $color-primary;
+  text-decoration: underline;
+}
+
+
+// Responsive
+
+@media (max-width: $breakpoint-tablet) {
+  .posts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px $spacing-md;
+  }
+
+  .category {
+    margin-bottom: 60px;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .posts-grid {
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+  }
+
+  .category {
+    margin-bottom: 45px;
+  }
+
+  .post-image {
+    aspect-ratio: 1.6 / 1;
+  }
+}

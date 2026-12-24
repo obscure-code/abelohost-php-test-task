@@ -1,0 +1,64 @@
+@use 'variables' as *;
+
+.category-toolbar {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+  margin-top: $spacing-lg;
+  font-size: $font-size-medium;
+
+  > span {
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+}
+
+.category-sorting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  a {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-sm;
+    color: #666;
+    font-size: $font-size-small;
+    transition: all $transition-base;
+
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+
+    &.active {
+      background: $color-primary;
+      border-color: $color-primary;
+      color: $color-white;
+    }
+  }
+}
+
+.empty-posts {
+  padding: $spacing-2xl 0;
+  text-align: center;
+  font-size: $font-size-medium;
+  color: $color-text-muted;
+}
+
+
+// Responsive
+
+@media (max-width: $breakpoint-mobile) {
+  .category-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  .category-sorting {
+    gap: 7px;
+  }
+}

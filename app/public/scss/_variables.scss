@@ -1,0 +1,57 @@
+// Colors
+$color-primary: #285766;
+$color-primary-hover: #1e4652;
+
+$color-text: #333;
+$color-text-dark: #222;
+$color-text-secondary: #555;
+$color-text-muted: #888;
+$color-text-light: #999;
+
+$color-white: #fff;
+$color-border: #e5e5e5;
+$color-border-light: #eee;
+$color-background-hover: #f0f5f6;
+$color-disabled: #bbb;
+
+
+// Typography
+$font-family-base: Arial, Helvetica, sans-serif;
+
+$font-size-base: 13px;
+$font-size-small: 11px;
+$font-size-tiny: 10px;
+$font-size-medium: 12px;
+$font-size-heading: 24px;
+
+
+// Layout
+$container-width: 86%;
+$container-width-mobile: 92%;
+$container-max-width: 1120px;
+
+$post-page-max-width: 800px;
+
+
+// Spacing
+$spacing-xs: 5px;
+$spacing-sm: 10px;
+$spacing-md: 15px;
+$spacing-lg: 20px;
+$spacing-xl: 30px;
+$spacing-2xl: 40px;
+
+
+// Border radius
+$border-radius-sm: 4px;
+$border-radius-md: 6px;
+
+
+// Transitions
+$transition-base: 0.2s ease;
+$transition-image: 0.3s ease;
+
+
+// Breakpoints
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
