@@ -44,6 +44,7 @@ services:
       MYSQL_PASSWORD: "${DB_PASSWORD}"
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./app/sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
       - default
 
