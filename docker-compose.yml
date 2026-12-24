@@ -1,0 +1,63 @@
+services:
+
+  php-fpm:
+    container_name: ${PROJECT_NAME}-php
+    build:
+      context: .
+      dockerfile: ./docker/php/Dockerfile
+    volumes:
+      - ./app:/app
+      - "phpsocket:/var/run"
+    environment:
+      MYSQL_DATABASE: "${DB_NAME}"
+      MYSQL_USERNAME: "${DB_USERNAME}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+      MYSQL_HOST: "${DB_HOST}"
+      MYSQL_PORT: "${DB_PORT}"
+      DEBUG: "true"
+    networks:
+      - default
+
+  nginx:
+    container_name: ${PROJECT_NAME}-nginx
+    build:
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    ports:
+      - "${EXTERNAL_PORT}:80"
+    volumes:
+      - ./app:/app
+      - "phpsocket:/var/run"
+    networks:
+      - default
+
+  mysql:
+    container_name: ${PROJECT_NAME}-mysql
+    image: mysql:9.7
+    restart: always
+    ports:
+      - "${DB_PORT}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
+      MYSQL_DATABASE: "${DB_NAME}"
+      MYSQL_USER: "${DB_USERNAME}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - default
+
+  sass:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    command: >
+      sh -c "npx sass --watch public/scss/style.scss:public/css/style.css"
+
+volumes:
+  phpsocket:
+  mysql_data:
+
+
+

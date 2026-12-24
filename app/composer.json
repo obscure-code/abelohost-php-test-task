@@ -1,0 +1,21 @@
+{
+    "require": {
+        "obscure-code/router": "^1.4",
+        "ext-pdo": "*",
+        "smarty/smarty": "^5.9"
+    },
+    "require-dev": {
+        "roave/security-advisories": "dev-latest"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "composer/package-versions-deprecated": true
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
